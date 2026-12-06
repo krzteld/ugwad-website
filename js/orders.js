@@ -1,3 +1,8 @@
+function pinMatches(entered, stored) {
+  const clean = (v) => String(v ?? "").trim().padStart(4, "0");
+  return clean(entered) === clean(stored);
+}
+
 const ALLOWED_STATUSES = [
   "Pending",
   "Confirmed",
@@ -143,7 +148,7 @@ async function handleCustomerEditQuantity(orderId) {
   const enteredPin = prompt(`Enter the 4-digit Order PIN for ${order.order_code}:`);
   if (!enteredPin) return;
 
-  if (enteredPin.trim() !== String(order.order_pin).trim()) {
+ if (!pinMatches(enteredPin, order.order_pin)) {
     alert("Incorrect Order PIN. Update cancelled.");
     return;
   }
@@ -189,7 +194,7 @@ async function handleCustomerCancelOrder(orderId) {
   const enteredPin = prompt(`Enter the 4-digit Order PIN to cancel ${order.order_code}:`);
   if (!enteredPin) return;
 
-  if (enteredPin.trim() !== String(order.order_pin).trim()) {
+if (!pinMatches(enteredPin, order.order_pin)) {
     alert("Incorrect Order PIN. Cancellation aborted.");
     return;
   }
@@ -274,7 +279,7 @@ async function handleLeaveReview(orderId) {
   const enteredPin = prompt(`Enter the 4-digit Order PIN for ${order.order_code}:`);
   if (!enteredPin) return;
 
-  if (enteredPin.trim() !== String(order.order_pin).trim()) {
+if (!pinMatches(enteredPin, order.order_pin)) {
     alert("Incorrect Order PIN.");
     return;
   }
