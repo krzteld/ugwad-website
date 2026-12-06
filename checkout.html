@@ -483,34 +483,85 @@
         </section>
 
 
-        <!-- REVIEWS SECTION -->
+         <!-- REVIEWS SECTION -->
         <section class="section-card" id="reviewsSection">
 
             <h2>Share Your Experience</h2>
 
             <p>
-                We value your feedback! Tell us about your
-                experience with our handmade products.
+                We value your feedback! Reviews are open to customers
+                whose order is marked <strong>Completed</strong>.
             </p>
 
             <form id="reviewForm">
 
-                <div class="form-group">
-                    <label for="reviewerName">Your Name</label>
-                    <input
-                        type="text"
-                        id="reviewerName"
-                        required
-                        placeholder="Enter your name"
-                    >
+                <div class="form-grid">
+
+                    <div class="form-group full">
+                        <label for="reviewerName">Your Name</label>
+                        <input
+                            type="text"
+                            id="reviewerName"
+                            required
+                            placeholder="Enter your name"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reviewOrderCode">Order Code</label>
+                        <input
+                            type="text"
+                            id="reviewOrderCode"
+                            required
+                            placeholder="e.g., UGWAD-217"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reviewPin">Order PIN (4 digits)</label>
+                        <input
+                            type="password"
+                            id="reviewPin"
+                            maxlength="4"
+                            inputmode="numeric"
+                            pattern="[0-9]{4}"
+                            required
+                            placeholder="Your order PIN"
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="reviewRating">Star Rating</label>
+                        <select id="reviewRating" required>
+                            <option value="">Select rating</option>
+                            <option value="5">★★★★★ (5) Excellent</option>
+                            <option value="4">★★★★☆ (4) Very Good</option>
+                            <option value="3">★★★☆☆ (3) Good</option>
+                            <option value="2">★★☆☆☆ (2) Fair</option>
+                            <option value="1">★☆☆☆☆ (1) Poor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="reviewComment">Your Review</label>
+                        <textarea
+                            id="reviewComment"
+                            rows="4"
+                            required
+                            placeholder="Tell us about the quality, weaving, and your experience..."
+                        ></textarea>
+                        <small>
+                            The product is filled in automatically from your order.
+                            Use the same PIN later to edit or delete your review.
+                        </small>
+                    </div>
+
                 </div>
 
-                <div class="form-group">
-                  <label for="reviewOrderCode">Order Code</label>
-                  <input type="text" id="reviewOrderCode" placeholder="e.g., UGWAD-217" required />
-                  <small>You can review only after your order is marked Completed.</small>
-                </div>
-    
+                <button type="submit" class="primary-btn">
+                    Submit Review
+                </button>
+
             </form>
 
             <hr style="border:0;border-top:1px solid #dfd2bd;margin:30px 0;">
@@ -522,7 +573,6 @@
             </div>
 
         </section>
-
     </main>
 
 
