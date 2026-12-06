@@ -119,6 +119,10 @@ function renderOrderCards(orders) {
             <button type="button" class="btn" onclick="handleOfficerUpdateStatus('${order.id}')">
               Officer: Update Status
             </button>
+              ${order.status === "Completed" ? `
+            <button type="button" class="btn" style="background:#C8963E;color:#fff;" onclick="handleLeaveReview('${order.id}')">
+              ⭐ Write a Review
+            </button>` : ""}
           </div>
         </div>
       `;
@@ -254,5 +258,73 @@ async function handleOfficerUpdateStatus(orderId) {
   } catch (err) {
     console.error("Error updating order status:", err);
     alert("Failed to update status: " + err.message);
+  }
+}
+
+// 7. Customer Review (only for Completed orders + Order PIN)
+async function handleLeaveReview(orderId) {
+  const order = allOrders.find((o) => String(o.id) === String(orderId));
+  if (!order) return;
+
+  if (order.status !== "Completed") {
+    alert("You can review only after your order is Completed.");
+    return;
+  }
+
+  const enteredPin = prompt(`Enter the 4-digit Order PIN for ${order.order_code}:`);
+  if (!enteredPin) return;
+
+  if (enteredPin.trim() !== String(order.order_pin).trim()) {
+    alert("Incorrect Order PIN.");
+    return;
+  }
+
+  try {
+    const { data: existing, error: existingError } = await supabaseClient
+      .from("reviews")
+      .select("id")
+      .eq("order_code", order.order_code)
+      .maybeSingle();
+
+    if (existingError) throw existingError;
+
+    if (existing) {
+      alert("This order already has a review. You can edit it on the Shop page.");
+      return;
+    }
+
+    const ratingInput = prompt("Rate your order from 1 to 5 stars:");
+    if (ratingInput === null) return;
+
+    const rating = parseInt(ratingInput, 10);
+    if (isNaN(rating) || rating < 1 || rating > 5) {
+      alert("Rating must be a whole number from 1 to 5.");
+      return;
+    }
+
+    const comment = prompt("Write your review:");
+    if (comment === null) return;
+
+    if (!comment.trim()) {
+      alert("Review cannot be empty.");
+      return;
+    }
+
+    const { error } = await supabaseClient.from("reviews").insert([{
+      reviewer_name: order.customer_name,
+      product_purchased: order.product_name || order.product,
+      order_code: order.order_code,
+      rating: rating,
+      comment: comment.trim(),
+      review_pin: order.order_pin
+    }]);
+
+    if (error) throw error;
+
+    alert("Thank you! Your review is now on the Shop page.");
+    window.location.href = "shop.html#reviewsSection";
+  } catch (err) {
+    console.error("Error saving review:", err);
+    alert("Failed to save review: " + err.message);
   }
 }
