@@ -150,11 +150,11 @@ reviewForm.addEventListener("submit", async function(event) {
 
 
         // Get information from the form
-        const reviewerName =
+       const reviewerName =
             document.getElementById("reviewerName").value.trim();
 
-        const product =
-            document.getElementById("reviewProduct").value;
+        const orderCode =
+            document.getElementById("reviewOrderCode").value.trim().toUpperCase();
 
         const rating = Number(
             document.getElementById("reviewRating").value
@@ -166,68 +166,66 @@ reviewForm.addEventListener("submit", async function(event) {
         const reviewPin =
             document.getElementById("reviewPin").value;
 
-
-        // Required fields
-        if (
-            !reviewerName ||
-            !product ||
-            !rating ||
-            !comment ||
-            !reviewPin
-        ) {
-
+        if (!reviewerName || !orderCode || !rating || !comment || !reviewPin) {
             alert("Please complete all review fields.");
-
             return;
         }
 
-
-        // Number validation
-        if (
-            typeof validateNumberRange === "function" &&
-            validateNumberRange("Rating", rating, 1, 5) === false
-        ) {
-            return;
-        }
-
-        if (
-            !Number.isInteger(rating) ||
-            rating < 1 ||
-            rating > 5
-        ) {
-
+        if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
             alert("Rating must be between 1 and 5.");
-
             return;
         }
 
-
-        // PIN validation
         if (typeof validatePin === "function") {
-
             if (validatePin(reviewPin) === false) return;
-
         } else if (!/^\d{4}$/.test(reviewPin)) {
-
             alert("Please enter a valid 4-digit PIN.");
-
             return;
         }
 
+        // Verify the order exists and the PIN matches
+        const { data: order, error: orderError } = await reviewsDB
+            .from("orders")
+            .select("product_name, status, order_pin")
+            .eq("order_code", orderCode)
+            .maybeSingle();
 
-        // Prepare data
+        if (orderError) throw orderError;
+
+        if (!order || order.order_pin !== reviewPin) {
+            alert("Order code or PIN is incorrect.");
+            return;
+        }
+
+        // Only completed orders can be reviewed
+        if (order.status !== "Completed") {
+            alert("You can review only after your order is Completed. Current status: " + order.status);
+            return;
+        }
+
+        // One review per order
+        const { data: existing, error: existingError } = await reviewsDB
+            .from("reviews")
+            .select("id")
+            .eq("order_code", orderCode)
+            .maybeSingle();
+
+        if (existingError) throw existingError;
+
+        if (existing) {
+            alert("This order already has a review.");
+            return;
+        }
+
         const reviewData = {
-
             reviewer_name: reviewerName,
-            product_purchased: product,
+            product_purchased: order.product_name,
+            order_code: orderCode,
             rating: rating,
             comment: comment,
             review_pin: reviewPin
-
         };
 
-
-        // Save review
         const { error } = await reviewsDB
             .from("reviews")
             .insert([reviewData]);
@@ -449,5 +447,4 @@ async function loadReviewProducts() {
         select.add(new Option(item.name, item.name));
     });
 }
-loadReviewProducts();
 loadReviews();
