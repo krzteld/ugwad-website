@@ -299,3 +299,33 @@ input:focus, select:focus, textarea:focus {
 .lightbox .lightbox-close:hover {
   background: var(--surface-sand);
 }
+
+/* Reviews */
+.review-card {
+  background: var(--surface-white);
+  border: 1px solid var(--border-woven);
+  padding: 18px;
+  border-radius: 10px;
+  margin: 14px 0;
+}
+
+.review-card h3 { margin-bottom: 6px; }
+
+.stars { color: var(--rattan-gold); font-size: 1.2rem; }
+
+.review-actions { display: flex; gap: 12px; margin-top: 12px; }
+
+.review-actions button {
+  background: transparent;
+  color: var(--palm-green);
+  text-decoration: underline;
+  padding: 4px 6px;
+}
+
+.review-actions button:hover {
+  background: transparent;
+  color: var(--palm-green-hover);
+  transform: none;
+}
+
+.review-actions .delete-btn { color: #A63A2B; }
