@@ -506,28 +506,11 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="reviewProduct">
-                        Product Purchased
-                    </label>
-
-                   <select id="reviewProduct" name="reviewProduct" required>
-                      <option value="">-- Loading woven products... --</option>
-                        </select>
+                  <label for="reviewOrderCode">Order Code</label>
+                  <input type="text" id="reviewOrderCode" placeholder="e.g., UGWAD-217" required />
+                  <small>You can review only after your order is marked Completed.</small>
                 </div>
-
-                <div class="form-group">
-                    <label for="reviewRating">Star Rating</label>
-
-                    <select id="reviewRating" required>
-                        <option value="">Select rating</option>
-                        <option value="5">★★★★★ - Excellent</option>
-                        <option value="4">★★★★ - Very Good</option>
-                        <option value="3">★★★ - Good</option>
-                        <option value="2">★★ - Fair</option>
-                        <option value="1">★ - Poor</option>
-                    </select>
-                </div>
-
+    
                 <div class="form-group">
                     <label for="reviewComment">Your Comment</label>
 
@@ -541,7 +524,7 @@
 
                 <div class="form-group">
                     <label for="reviewPin">
-                        Create Your 4-Digit Review PIN
+                        Order Pin (4digits)
                     </label>
 
                     <input
