@@ -156,4 +156,90 @@ async function deleteReview(review) {
     }
 }
 
+// CREATE A REVIEW (form on shop.html)
+const reviewForm = document.getElementById("reviewForm");
+
+if (reviewForm) {
+    // Prefill the order code when coming from My Orders
+    const orderFromUrl = new URLSearchParams(window.location.search).get("order");
+    if (orderFromUrl) {
+        document.getElementById("reviewOrderCode").value = orderFromUrl;
+    }
+
+    reviewForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        try {
+            if (!reviewsDB) throw new Error("Supabase connection is missing.");
+
+            const reviewerName = document.getElementById("reviewerName").value.trim();
+            const orderCode = document.getElementById("reviewOrderCode").value.trim().toUpperCase();
+            const rating = Number(document.getElementById("reviewRating").value);
+            const comment = document.getElementById("reviewComment").value.trim();
+            const reviewPin = document.getElementById("reviewPin").value.trim();
+
+            if (!reviewerName || !orderCode || !rating || !comment || !reviewPin) {
+                alert("Please complete all review fields.");
+                return;
+            }
+
+            if (!/^\d{4}$/.test(reviewPin)) {
+                alert("Please enter a valid 4-digit PIN.");
+                return;
+            }
+
+            // Verify the order exists and the PIN matches
+            const { data: order, error: orderError } = await reviewsDB
+                .from("orders")
+                .select("product_name, status, order_pin")
+                .eq("order_code", orderCode)
+                .maybeSingle();
+
+            if (orderError) throw orderError;
+
+            if (!order || String(order.order_pin).trim() !== reviewPin) {
+                alert("Order code or PIN is incorrect.");
+                return;
+            }
+
+            if (order.status !== "Completed") {
+                alert("You can review only after your order is Completed. Current status: " + order.status);
+                return;
+            }
+
+            // One review per order
+            const { data: existing, error: existingError } = await reviewsDB
+                .from("reviews")
+                .select("id")
+                .eq("order_code", orderCode)
+                .maybeSingle();
+
+            if (existingError) throw existingError;
+
+            if (existing) {
+                alert("This order already has a review.");
+                return;
+            }
+
+            const { error } = await reviewsDB.from("reviews").insert([{
+                reviewer_name: reviewerName,
+                product_purchased: order.product_name,
+                order_code: orderCode,
+                rating: rating,
+                comment: comment,
+                review_pin: reviewPin
+            }]);
+
+            if (error) throw error;
+
+            alert("Thank you for sharing your experience!");
+            reviewForm.reset();
+            await loadReviews();
+
+        } catch (error) {
+            console.error("Create review error:", error);
+            alert("Unable to submit review: " + error.message);
+        }
+    });
+}
 loadReviews();
