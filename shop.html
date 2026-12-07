@@ -55,17 +55,68 @@
     </div>
   </section>
 
-    <!-- CUSTOMER REVIEWS -->
+      <!-- CUSTOMER REVIEWS -->
   <section class="section" id="reviewsSection">
-    <h2 class="section-title">What Our Customers Say</h2>
-    <p class="section-subtitle">
-      Reviews from verified buyers. To leave one, open <a href="my-orders.html">My Orders</a> once your order is Completed.
-    </p>
+
+    <div class="review-form-card">
+      <h2 class="section-title">Share Your Experience</h2>
+      <p>
+        We value your feedback! Reviews are open to customers whose order is
+        marked <strong>Completed</strong>.
+      </p>
+
+      <form id="reviewForm">
+        <div class="form-grid">
+
+          <div class="form-group full">
+            <label for="reviewerName">Your Name</label>
+            <input type="text" id="reviewerName" required placeholder="Enter your name" />
+          </div>
+
+          <div class="form-group">
+            <label for="reviewOrderCode">Order Code</label>
+            <input type="text" id="reviewOrderCode" required placeholder="e.g., UGWAD-217" />
+          </div>
+
+          <div class="form-group">
+            <label for="reviewPin">Order PIN (4 digits)</label>
+            <input type="password" id="reviewPin" maxlength="4" inputmode="numeric"
+                   pattern="[0-9]{4}" autocomplete="new-password" required
+                   placeholder="Your order PIN" />
+          </div>
+
+          <div class="form-group full">
+            <label for="reviewRating">Star Rating</label>
+            <select id="reviewRating" required>
+              <option value="">Select rating</option>
+              <option value="5">★★★★★ (5) Excellent</option>
+              <option value="4">★★★★☆ (4) Very Good</option>
+              <option value="3">★★★☆☆ (3) Good</option>
+              <option value="2">★★☆☆☆ (2) Fair</option>
+              <option value="1">★☆☆☆☆ (1) Poor</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="reviewComment">Your Review</label>
+            <textarea id="reviewComment" rows="4" required
+              placeholder="Tell us about the quality, weaving, and your experience..."></textarea>
+            <small>The product is filled in automatically from your order.</small>
+          </div>
+
+        </div>
+
+        <button type="submit" class="review-submit">Submit Review</button>
+      </form>
+    </div>
+
+    <h2 class="section-title" style="margin-top:34px;">What Our Customers Say</h2>
     <div id="reviewsList">
       <p>Loading customer reviews...</p>
     </div>
-  </section>
 
+  </section>
+  
   <!-- Inline Officer Product Management Form (Create & Update) -->
   <section class="section" id="manage-products">
     <h2 class="section-title" id="formHeading">+ Add New Buri Product (UGWAD Officers)</h2>
