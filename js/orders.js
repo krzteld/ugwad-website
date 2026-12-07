@@ -124,10 +124,10 @@ function renderOrderCards(orders) {
             <button type="button" class="btn" onclick="handleOfficerUpdateStatus('${order.id}')">
               Officer: Update Status
             </button>
-              ${order.status === "Completed" ? `
-            <button type="button" class="btn" style="background:#C8963E;color:#fff;" onclick="handleLeaveReview('${order.id}')">
+             ${order.status === "Completed" ? `
+            <a class="btn-primary" style="background:#C8963E;" href="shop.html?order=${encodeURIComponent(order.order_code)}#reviewsSection">
               ⭐ Write a Review
-            </button>` : ""}
+            </a>` : ""}
           </div>
         </div>
       `;
